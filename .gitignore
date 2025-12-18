@@ -8,8 +8,9 @@ package-lock.json
 .env.*.local
 
 # Логи
-logs/
-*.log
+# отключаем правило не логировать логи, чтобы показать работу в task6
+# logs/
+#*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

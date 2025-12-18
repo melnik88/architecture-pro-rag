@@ -1,0 +1,111 @@
+<mxfile host="65bd71144e">
+  <diagram name="RAG Index Update Architecture" id="architecture">
+    <mxGraphModel dx="941" dy="1249" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="data-source" value="&lt;b&gt;Источник данных&lt;/b&gt;&lt;br&gt;task2/knowledge_base/*.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;" parent="1" vertex="1">
+        <mxGeometry x="320" y="-20" width="520" height="60" as="geometry"/>
+      </mxCell>
+      <mxCell id="arrow1" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="data-source" target="update-script" edge="1">
+        <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="580" y="400" as="sourcePoint"/>
+        <mxPoint x="630" y="350" as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="update-script" value="&lt;b&gt;Скрипт обновления (update_index.js)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=center;verticalAlign=top;" parent="1" vertex="1">
+        <mxGeometry x="280" y="100" width="600" height="290" as="geometry"/>
+      </mxCell>
+      <mxCell id="step1" value="1. Сканирование изменений (MD5 хеши)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;" parent="1" vertex="1">
+        <mxGeometry x="300" y="142.5" width="560" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="step2" value="2. Обработка новых/изменённых файлов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;" parent="1" vertex="1">
+        <mxGeometry x="300" y="177.5" width="560" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="step3" value="3. Разбиение на чанки (500 токенов, overlap 50)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;" parent="1" vertex="1">
+        <mxGeometry x="300" y="212.5" width="560" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="step4" value="4. Генерация эмбеддингов (multilingual-e5-small)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;" parent="1" vertex="1">
+        <mxGeometry x="300" y="247.5" width="560" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="step5" value="5. Обновление векторного индекса" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;" parent="1" vertex="1">
+        <mxGeometry x="300" y="282.5" width="560" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="step6" value="6. Сохранение метаданных" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;" parent="1" vertex="1">
+        <mxGeometry x="300" y="317.5" width="560" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="arrow2" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="update-script" target="vector-index" edge="1">
+        <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="580" y="500" as="sourcePoint"/>
+        <mxPoint x="630" y="450" as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="arrow3" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="update-script" target="metadata" edge="1">
+        <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="580" y="500" as="sourcePoint"/>
+        <mxPoint x="630" y="450" as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="arrow4" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="update-script" target="logs" edge="1">
+        <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="580" y="500" as="sourcePoint"/>
+        <mxPoint x="630" y="450" as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="vector-index" value="&lt;b&gt;vector_index&lt;/b&gt;&lt;br&gt;.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+        <mxGeometry x="320" y="440" width="140" height="60" as="geometry"/>
+      </mxCell>
+      <mxCell id="metadata" value="&lt;b&gt;metadata&lt;/b&gt;&lt;br&gt;.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+        <mxGeometry x="510" y="440" width="140" height="60" as="geometry"/>
+      </mxCell>
+      <mxCell id="logs" value="&lt;b&gt;logs/&lt;/b&gt;&lt;br&gt;update_*.log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+        <mxGeometry x="700" y="440" width="140" height="60" as="geometry"/>
+      </mxCell>
+      <mxCell id="arrow5" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="vector-index" target="rag-app" edge="1">
+        <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="580" y="600" as="sourcePoint"/>
+        <mxPoint x="630" y="550" as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="rag-app" value="&lt;b&gt;RAG Application&lt;/b&gt;&lt;br&gt;task4/rag_bot.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;" parent="1" vertex="1">
+        <mxGeometry x="280" y="560" width="220" height="60" as="geometry"/>
+      </mxCell>
+      <mxCell id="scheduler" value="&lt;b&gt;Планировщик (cron)&lt;/b&gt;&lt;br&gt;Каждый день в 6:00 → run_update.sh → update_index.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;align=center;verticalAlign=middle;" parent="1" vertex="1">
+        <mxGeometry x="280" y="670" width="600" height="60" as="geometry"/>
+      </mxCell>
+      <mxCell id="arrow6" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;dashed=1;dashPattern=5 5;" parent="1" source="scheduler" target="update-script" edge="1">
+        <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="580" y="500" as="sourcePoint"/>
+        <mxPoint x="630" y="450" as="targetPoint"/>
+        <Array as="points">
+          <mxPoint x="580" y="640"/>
+          <mxPoint x="220" y="640"/>
+          <mxPoint x="220" y="245"/>
+        </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="legend-title" value="&lt;b&gt;Легенда:&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" parent="1" vertex="1">
+        <mxGeometry x="920" y="40" width="80" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="legend1" value="Источник данных" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1">
+        <mxGeometry x="920" y="70" width="120" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="legend2" value="Процесс обработки" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1">
+        <mxGeometry x="920" y="105" width="120" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="legend3" value="Выходные файлы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+        <mxGeometry x="920" y="140" width="120" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="legend4" value="RAG приложение" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="1" vertex="1">
+        <mxGeometry x="920" y="175" width="120" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="legend5" value="Планировщик" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" parent="1" vertex="1">
+        <mxGeometry x="920" y="210" width="120" height="30" as="geometry"/>
+      </mxCell>
+      <mxCell id="title" value="&lt;b&gt;Архитектура автоматического обновления векторного индекса RAG&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;" parent="1" vertex="1">
+        <mxGeometry x="280" y="-55" width="600" height="30" as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
