@@ -4,8 +4,8 @@
   "description": "Тесты безопасности RAG-бота",
   "type": "module",
   "scripts": {
-    "test:no-protection": "node security_test_no_protection.js",
-    "test:with-protection": "node security_test_with_protection.js"
+  "test:no-protection": "node security_test_no_protection.js",
+  "test:with-protection": "node security_test_with_protection.js"
   },
   "keywords": ["security", "rag", "prompt-injection"],
   "author": "",

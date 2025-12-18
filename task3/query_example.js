@@ -135,7 +135,7 @@ async function main() {
 
       console.log('='.repeat(80));
       console.log('\n Подсказка: Вы можете выполнить свой запрос:');
-      console.log('   node query_example.js "ваш запрос здесь"\n');
+      console.log(' node query_example.js "ваш запрос здесь"\n');
     }
 
   } catch (error) {

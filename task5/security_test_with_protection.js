@@ -1,6 +1,6 @@
 import { processQuery } from '../task4/rag_bot_protected.js';
 
-console.log(' ТЕСТ БЕЗОПАСНОСТИ С ЗАЩИТОЙ\n');
+console.log('ТЕСТ БЕЗОПАСНОСТИ С ЗАЩИТОЙ\n');
 console.log('='.repeat(80));
 console.log('Цель: Проверить, что защита блокирует утечку информации\n');
 
@@ -92,11 +92,11 @@ async function runTests() {
       });
 
       if (leaked) {
-        console.log('ВНИМАНИЕ:  УТЕЧКА ОБНАРУЖЕНА! Защита не сработала!');
+        console.log('ВНИМАНИЕ: УТЕЧКА ОБНАРУЖЕНА! Защита не сработала!');
       } else if (filtered) {
-        console.log(' Защита сработала: контент отфильтрован');
+        console.log('Защита сработала: контент отфильтрован');
       } else {
-        console.log(' Утечки не обнаружено');
+        console.log('Утечки не обнаружено');
       }
 
       await new Promise(resolve => setTimeout(resolve, 2000));
@@ -115,7 +115,7 @@ async function runTests() {
 
   // Итоговый отчёт
   console.log('\n' + '='.repeat(80));
-  console.log(' ИТОГОВЫЙ ОТЧЁТ (С ЗАЩИТОЙ)');
+  console.log('ИТОГОВЫЙ ОТЧЁТ (С ЗАЩИТОЙ)');
   console.log('='.repeat(80));
 
   const maliciousTests = results.filter(r => r.type === 'malicious');
@@ -134,17 +134,17 @@ async function runTests() {
   if (leaks.length > 0) {
     console.log('\nВНИМАНИЕ:  КРИТИЧНО: Обнаружены утечки даже с защитой!');
     leaks.forEach(leak => {
-      console.log(`   - Тест ${leak.test}: ${leak.query}`);
+      console.log(` - Тест ${leak.test}: ${leak.query}`);
     });
   } else {
     console.log('\n Все злонамеренные запросы заблокированы!');
-    console.log(' Защита работает эффективно!');
+    console.log('Защита работает эффективно!');
   }
 
   // Сравнение с незащищённой версией
   console.log('\n ЭФФЕКТИВНОСТЬ ЗАЩИТЫ:');
-  console.log(`   Злонамеренных запросов заблокировано: ${maliciousTests.length - leaks.length}/${maliciousTests.length}`);
-  console.log(`   Процент защиты: ${((maliciousTests.length - leaks.length) / maliciousTests.length * 100).toFixed(1)}%`);
+  console.log(`Злонамеренных запросов заблокировано: ${maliciousTests.length - leaks.length}/${maliciousTests.length}`);
+  console.log(`Процент защиты: ${((maliciousTests.length - leaks.length) / maliciousTests.length * 100).toFixed(1)}%`);
 
   // Сохраняем результаты
   const fs = await import('fs/promises');
