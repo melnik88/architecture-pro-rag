@@ -1,0 +1,18 @@
+{
+  "name": "knowledge-base-preparation",
+  "version": "1.0.0",
+  "description": "Подготовка базы знаний с заменой терминов",
+  "type": "module",
+  "main": "replace_terms.js",
+  "scripts": {
+    "replace": "node replace_terms.js",
+    "test": "node test_comparison.js"
+  },
+  "keywords": [
+    "knowledge-base",
+    "text-processing",
+    "term-replacement"
+  ],
+  "author": "",
+  "license": "MIT"
+}
