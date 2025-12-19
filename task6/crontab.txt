@@ -1,0 +1,29 @@
+# Автоматическое обновление векторного индекса RAG
+# Запускается каждый день в 6:00 утра по московскому времени
+#
+# Формат: минута час день месяц день_недели команда
+#
+# Для установки выполните:
+# crontab crontab.txt
+#
+# Для просмотра текущих задач:
+# crontab -l
+#
+# Для редактирования:
+# crontab -e
+
+# Обновление индекса каждый день в 6:00
+0 6 * * * cd /Users/melnik88/architecture-pro-rag/task6 && /usr/local/bin/node update_index.js >> logs/cron.log 2>&1
+
+# Альтернативные варианты расписания:
+# Каждый час:
+# 0 * * * * cd /Users/melnik88/architecture-pro-rag/task6 && /usr/local/bin/node update_index.js >> logs/cron.log 2>&1
+
+# Каждые 6 часов:
+# 0 */6 * * * cd /Users/melnik88/architecture-pro-rag/task6 && /usr/local/bin/node update_index.js >> logs/cron.log 2>&1
+
+# Каждый понедельник в 6:00:
+# 0 6 * * 1 cd /Users/melnik88/architecture-pro-rag/task6 && /usr/local/bin/node update_index.js >> logs/cron.log 2>&1
+
+# Каждый день в полночь:
+# 0 0 * * * cd /Users/melnik88/architecture-pro-rag/task6 && /usr/local/bin/node update_index.js >> logs/cron.log 2>&1

@@ -1,0 +1,74 @@
+@startuml RAG System Query Processing (Simplified)
+title Обработка запроса в RAG-системе (упрощённая версия)
+
+actor User as "Пользователь"
+participant TestScript as "Скрипт\nтестирования"
+participant RAGBot as "RAG-бот"
+participant SearchEngine as "Поисковый\nдвижок"
+participant Evaluator as "Оценщик\nкачества"
+database Storage as "Хранилище\n(Логи + Результаты)"
+
+== Инициализация ==
+TestScript -> RAGBot: Создание экземпляра
+RAGBot -> SearchEngine: Загрузка индексов
+SearchEngine --> RAGBot: Индексы готовы
+
+TestScript -> TestScript: Загрузка golden_questions.json
+
+== Обработка запросов ==
+loop Для каждого вопроса
+  TestScript -> RAGBot: query(question, expectedResult)
+  activate RAGBot
+
+  RAGBot -> SearchEngine: search(query, topK=3)
+
+  alt Найдены релевантные чанки
+    SearchEngine --> RAGBot: chunks[] с scores
+    RAGBot -> RAGBot: Генерация ответа + confidence
+    note right of RAGBot
+      confidence = matchedTokens / totalTokens
+    end note
+  else Чанки не найдены
+    SearchEngine --> RAGBot: []
+    RAGBot -> RAGBot: "Информация не найдена"
+    note right of RAGBot
+      **Точка сбоя:**
+      Нет релевантных данных
+    end note
+  end
+
+  RAGBot -> Evaluator: evaluateAnswer(result, expectedResult)
+
+  alt Ожидается отсутствие ответа (missing)
+    Evaluator -> Evaluator: Проверка: chunks == 0 OR confidence < 0.3
+    Evaluator --> RAGBot: isSuccessful (true/false)
+  else Ожидается наличие ответа (known)
+    Evaluator -> Evaluator: Проверка: chunks > 0 AND confidence > 0.2
+    Evaluator --> RAGBot: isSuccessful (true/false)
+  end
+
+  RAGBot -> Storage: Логирование результата
+  note right of Storage
+    Сохранение:
+    - query_logs.jsonl
+    - test_results.json
+  end note
+
+  RAGBot --> TestScript: response {answer, confidence, isSuccessful}
+  deactivate RAGBot
+end
+
+== Финализация ==
+TestScript -> TestScript: Вычисление статистики
+TestScript -> Storage: Сохранение итоговых результатов
+TestScript -> User: Вывод статистики
+
+note over User, Storage
+  **Основные точки сбоя:**
+  1. Пустой или невалидный индекс
+  2. Отсутствие релевантных чанков
+  3. Ложноположительные ответы (hallucination)
+  4. Ложноотрицательные ответы (missed information)
+end note
+
+@enduml

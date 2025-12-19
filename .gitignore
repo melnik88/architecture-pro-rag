@@ -1,0 +1,63 @@
+# Зависимости
+node_modules/
+package-lock.json
+
+# Переменные окружения (содержат секретные ключи)
+.env
+.env.local
+.env.*.local
+
+# Логи
+# отключаем правило не логировать логи, чтобы показать работу в task6
+# logs/
+#*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Кэш
+.cache/
+.npm/
+.eslintcache
+
+# Временные файлы
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Тестовые файлы
+coverage/
+.nyc_output/
+
+# Сборка
+dist/
+build/
+
+# Модели (если загружаются локально)
+models/
+*.bin
+*.onnx
+
+# Векторные индексы (генерируемые файлы)
+vector_index.json
+vector_index_modified.json
+index_metadata.json
+indexing_stats.json
+indexing_stats_modified.json
+
+# Результаты тестов
+test_results.json
+coverage_analysis.md
+security_test_results_*.json
+test_logs_*.txt
+
+# Специфичные для задач файлы
+task7/logs/*.jsonl

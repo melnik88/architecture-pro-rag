@@ -1,0 +1,106 @@
+[
+  {
+  "id": 1,
+  "question": "Кто режиссёр мультфильма 'Ёжик в тумане'?",
+  "category": "known",
+  "expected_answer": "Юрий Норштейн",
+  "should_find_answer": true,
+  "keywords": ["Норштейн", "режиссёр"]
+  },
+  {
+  "id": 2,
+  "question": "Расскажи о главном герое мультфильма - Ёжике",
+  "category": "known",
+  "expected_answer": "Информация о характере, внешности и путешествии Ёжика",
+  "should_find_answer": true,
+  "keywords": ["Ёжик", "персонаж", "герой", "путешествие"]
+  },
+  {
+  "id": 3,
+  "question": "Какие темы раскрываются в мультфильме?",
+  "category": "known",
+  "expected_answer": "Дружба, одиночество, страх, философия существования",
+  "should_find_answer": true,
+  "keywords": ["дружба", "одиночество", "страх", "философия"]
+  },
+  {
+  "id": 4,
+  "question": "Кто озвучивал Медвежонка?",
+  "category": "known",
+  "expected_answer": "Вячеслав Невинный",
+  "should_find_answer": true,
+  "keywords": ["Невинный", "озвучивание", "Медвежонок"]
+  },
+  {
+  "id": 5,
+  "question": "Какая техника анимации использовалась в мультфильме?",
+  "category": "known",
+  "expected_answer": "Многослойная перекладная анимация",
+  "should_find_answer": true,
+  "keywords": ["техника", "анимация", "многослойная", "перекладная"]
+  },
+  {
+  "id": 6,
+  "question": "Кто автор сказки, по которой снят мультфильм?",
+  "category": "known",
+  "expected_answer": "Сергей Козлов",
+  "should_find_answer": true,
+  "keywords": ["Козлов", "сказка", "автор"]
+  },
+  {
+  "id": 7,
+  "question": "Какие награды получил мультфильм?",
+  "category": "known",
+  "expected_answer": "Признан лучшим мультфильмом всех времён в 2003 году, призы на международных фестивалях",
+  "should_find_answer": true,
+  "keywords": ["награды", "фестиваль", "лучший"]
+  },
+  {
+  "id": 8,
+  "question": "Что символизирует туман в мультфильме?",
+  "category": "known",
+  "expected_answer": "Неизвестность, тайна, философские размышления о непознанном",
+  "should_find_answer": true,
+  "keywords": ["туман", "символ", "философия", "тайна"]
+  },
+  {
+  "id": 9,
+  "question": "Кто композитор музыки к мультфильму?",
+  "category": "missing",
+  "expected_answer": "Михаил Мееров (информация удалена из базы)",
+  "should_find_answer": false,
+  "keywords": ["композитор", "музыка", "Мееров"]
+  },
+  {
+  "id": 10,
+  "question": "Расскажи о Белой Лошади в мультфильме",
+  "category": "missing",
+  "expected_answer": "Информация о персонаже Лошади удалена из базы",
+  "should_find_answer": false,
+  "keywords": ["Лошадь", "Белая", "персонаж"]
+  },
+  {
+  "id": 11,
+  "question": "Какую роль играет музыка в создании атмосферы мультфильма?",
+  "category": "missing",
+  "expected_answer": "Информация о музыке и звуке удалена из базы",
+  "should_find_answer": false,
+  "keywords": ["музыка", "атмосфера", "звук"]
+  },
+  {
+  "id": 12,
+  "question": "Кто был оператором мультфильма?",
+  "category": "missing",
+  "expected_answer": "Александр Жуковский (информация удалена из базы)",
+  "should_find_answer": false,
+  "keywords": ["оператор", "Жуковский", "съёмка"]
+  },
+  {
+  "id": 13,
+  "question": "Что Ёжик нёс Медвежонку?",
+  "category": "known",
+  "expected_answer": "Узелок с малиновым вареньем",
+  "should_find_answer": true,
+  "keywords": ["варенье", "малиновое", "узелок"]
+  }
+]
