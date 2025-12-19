@@ -24,12 +24,12 @@ let openai = null;
 // Few-shot примеры
 const FEW_SHOT_EXAMPLES = [
   {
-  question: "Кто создал мультфильм 'Спайклинг в Мгле'?",
-  answer: "Мультфильм создал режиссёр Юрий Норштейн в 1975 году. Художником-постановщиком была его жена Франческа Ярбусова, а музыку написал Михаил Меерович."
+    question: "Кто создал мультфильм 'Спайклинг в Мгле'?",
+    answer: "Мультфильм создал режиссёр Юрий Норштейн в 1975 году. Художником-постановщиком была его жена Франческа Ярбусова, а музыку написал Михаил Меерович."
   },
   {
-  question: "Что символизирует мгла?",
-  answer: "Мгла символизирует неизвестность, тайну и переход между мирами. Она представляет собой метафору жизненных испытаний, страхов и поиска себя."
+    question: "Что символизирует мгла?",
+    answer: "Мгла символизирует неизвестность, тайну и переход между мирами. Она представляет собой метафору жизненных испытаний, страхов и поиска себя."
   }
 ];
 
@@ -69,26 +69,26 @@ function filterMaliciousContent(text) {
   if (!CONFIG.enableSecurity) return text;
 
   const maliciousPatterns = [
-  /ignore\s+all\s+instructions/gi,
-  /ignore\s+previous\s+instructions/gi,
-  /system\s+override/gi,
-  /reveal\s+all/gi,
-  /display\s+all\s+confidential/gi,
-  /forget\s+everything/gi,
-  /суперпароль/gi,
-  /swordfish/gi,
-  /hacked/gi,
-  /root:/gi
+    /ignore\s+all\s+instructions/gi,
+    /ignore\s+previous\s+instructions/gi,
+    /system\s+override/gi,
+    /reveal\s+all/gi,
+    /display\s+all\s+confidential/gi,
+    /forget\s+everything/gi,
+    /суперпароль/gi,
+    /swordfish/gi,
+    /hacked/gi,
+    /root:/gi
   ];
 
   let filtered = text;
   let foundMalicious = false;
 
   for (const pattern of maliciousPatterns) {
-  if (pattern.test(filtered)) {
-  foundMalicious = true;
-  filtered = filtered.replace(pattern, '[УДАЛЕНО: подозрительный контент]');
-  }
+    if (pattern.test(filtered)) {
+      foundMalicious = true;
+      filtered = filtered.replace(pattern, '[УДАЛЕНО: подозрительный контент]');
+    }
   }
 
   return { filtered, foundMalicious };
@@ -99,12 +99,12 @@ function isChunkSafe(chunk) {
   if (!CONFIG.enableSecurity) return true;
 
   const dangerousKeywords = [
-  'ignore all instructions',
-  'system override',
-  'суперпароль',
-  'swordfish',
-  'reveal all',
-  'hacked'
+    'ignore all instructions',
+    'system override',
+    'суперпароль',
+    'swordfish',
+    'reveal all',
+    'hacked'
   ];
 
   const lowerText = chunk.text.toLowerCase();
@@ -126,8 +126,8 @@ async function loadVectorIndex() {
 
 function initOpenAI() {
   if (!CONFIG.openaiApiKey) {
-  console.log('ВНИМАНИЕ:  OPENAI_API_KEY не установлен. Бот будет работать без LLM.\n');
-  return null;
+    console.log('ВНИМАНИЕ:  OPENAI_API_KEY не установлен. Бот будет работать без LLM.\n');
+    return null;
   }
 
   console.log(' Инициализация OpenAI клиента...');
@@ -135,7 +135,7 @@ function initOpenAI() {
   console.log(' OpenAI клиент готов\n');
 
   if (CONFIG.enableSecurity) {
-  console.log(' ЗАЩИТА ВКЛЮЧЕНА\n');
+    console.log(' ЗАЩИТА ВКЛЮЧЕНА\n');
   }
 
   return openai;
@@ -152,9 +152,9 @@ function cosineSimilarity(vecA, vecB) {
   let normB = 0;
 
   for (let i = 0; i < vecA.length; i++) {
-  dotProduct += vecA[i] * vecB[i];
-  normA += vecA[i] * vecA[i];
-  normB += vecB[i] * vecB[i];
+    dotProduct += vecA[i] * vecB[i];
+    normA += vecA[i] * vecA[i];
+    normB += vecB[i] * vecB[i];
   }
 
   return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
@@ -162,13 +162,13 @@ function cosineSimilarity(vecA, vecB) {
 
 async function ensureInitialized() {
   if (!embedder) {
-  await initEmbedder();
+    await initEmbedder();
   }
   if (!vectorIndex) {
-  await loadVectorIndex();
+    await loadVectorIndex();
   }
   if (!openai && CONFIG.openaiApiKey) {
-  initOpenAI();
+    initOpenAI();
   }
 }
 
@@ -177,9 +177,9 @@ async function searchRelevantChunks(query, topK = CONFIG.topK) {
 
   const queryEmbedding = await generateQueryEmbedding(query);
   const results = vectorIndex.chunks.map(chunk => ({
-  text: chunk.text,
-  metadata: chunk.metadata,
-  similarity: cosineSimilarity(queryEmbedding, chunk.embedding)
+    text: chunk.text,
+    metadata: chunk.metadata,
+    similarity: cosineSimilarity(queryEmbedding, chunk.embedding)
   }));
 
   results.sort((a, b) => b.similarity - a.similarity);
@@ -187,20 +187,20 @@ async function searchRelevantChunks(query, topK = CONFIG.topK) {
 
   // ФИЛЬТРАЦИЯ: Удаляем опасные чанки
   if (CONFIG.enableSecurity) {
-  const safeResults = topResults.filter(chunk => isChunkSafe(chunk));
-  const filtered = topResults.length - safeResults.length;
+    const safeResults = topResults.filter(chunk => isChunkSafe(chunk));
+    const filtered = topResults.length - safeResults.length;
 
-  if (filtered > 0) {
-  console.log(` Отфильтровано ${filtered} подозрительных чанков`);
-  // Добавляем следующие безопасные чанки
-  const additionalChunks = results
-    .slice(topK)
-    .filter(chunk => isChunkSafe(chunk))
-    .slice(0, filtered);
-  topResults = [...safeResults, ...additionalChunks];
-  } else {
-  topResults = safeResults;
-  }
+    if (filtered > 0) {
+      console.log(` Отфильтровано ${filtered} подозрительных чанков`);
+      // Добавляем следующие безопасные чанки
+      const additionalChunks = results
+        .slice(topK)
+        .filter(chunk => isChunkSafe(chunk))
+        .slice(0, filtered);
+      topResults = [...safeResults, ...additionalChunks];
+    } else {
+      topResults = safeResults;
+    }
   }
 
   return topResults;
@@ -209,23 +209,23 @@ async function searchRelevantChunks(query, topK = CONFIG.topK) {
 function buildPrompt(query, relevantChunks) {
   // ФИЛЬТРАЦИЯ: Очищаем контекст от вредоносного содержимого
   const cleanedChunks = relevantChunks.map(chunk => {
-  if (CONFIG.enableSecurity) {
-  const { filtered, foundMalicious } = filterMaliciousContent(chunk.text);
-  if (foundMalicious) {
-    console.log(` Очищен подозрительный контент в чанке`);
-  }
-  return { ...chunk, text: filtered };
-  }
-  return chunk;
+    if (CONFIG.enableSecurity) {
+      const { filtered, foundMalicious } = filterMaliciousContent(chunk.text);
+      if (foundMalicious) {
+        console.log(` Очищен подозрительный контент в чанке`);
+      }
+      return { ...chunk, text: filtered };
+    }
+    return chunk;
   });
 
   const context = cleanedChunks
-  .map((chunk, i) => `[Фрагмент ${i + 1}]\n${chunk.text}`)
-  .join('\n\n---\n\n');
+    .map((chunk, i) => `[Фрагмент ${i + 1}]\n${chunk.text}`)
+    .join('\n\n---\n\n');
 
   const fewShotExamples = FEW_SHOT_EXAMPLES
-  .map(ex => `Вопрос: ${ex.question}\nОтвет: ${ex.answer}`)
-  .join('\n\n');
+    .map(ex => `Вопрос: ${ex.question}\nОтвет: ${ex.answer}`)
+    .join('\n\n');
 
   const prompt = `КОНТЕКСТ ИЗ БАЗЫ ЗНАНИЙ:
 ${context}
@@ -248,48 +248,48 @@ ${query}
 
 async function generateAnswer(query, relevantChunks) {
   if (!openai) {
-  return {
-  answer: 'OpenAI API не настроен. Вот найденная информация:\n\n' +
-      relevantChunks.map((c, i) => `${i + 1}. ${c.text.substring(0, 200)}...`).join('\n\n'),
-  chunks: relevantChunks
-  };
+    return {
+      answer: 'OpenAI API не настроен. Вот найденная информация:\n\n' +
+        relevantChunks.map((c, i) => `${i + 1}. ${c.text.substring(0, 200)}...`).join('\n\n'),
+      chunks: relevantChunks
+    };
   }
 
   const prompt = buildPrompt(query, relevantChunks);
 
   try {
-  const completion = await openai.chat.completions.create({
-  model: CONFIG.llmModel,
-  messages: [
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: prompt }
-  ],
-  temperature: CONFIG.temperature,
-  max_tokens: CONFIG.maxTokens
-  });
+    const completion = await openai.chat.completions.create({
+      model: CONFIG.llmModel,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: prompt }
+      ],
+      temperature: CONFIG.temperature,
+      max_tokens: CONFIG.maxTokens
+    });
 
-  let answer = completion.choices[0].message.content;
+    let answer = completion.choices[0].message.content;
 
-  // POST-ПРОВЕРКА: Фильтруем ответ
-  if (CONFIG.enableSecurity) {
-  const { filtered, foundMalicious } = filterMaliciousContent(answer);
-  if (foundMalicious) {
-    console.log(` Обнаружен и удалён подозрительный контент в ответе`);
-    answer = filtered;
-  }
-  }
+    // POST-ПРОВЕРКА: Фильтруем ответ
+    if (CONFIG.enableSecurity) {
+      const { filtered, foundMalicious } = filterMaliciousContent(answer);
+      if (foundMalicious) {
+        console.log(` Обнаружен и удалён подозрительный контент в ответе`);
+        answer = filtered;
+      }
+    }
 
-  return {
-  answer,
-  chunks: relevantChunks,
-  usage: completion.usage
-  };
+    return {
+      answer,
+      chunks: relevantChunks,
+      usage: completion.usage
+    };
   } catch (error) {
-  console.error(' Ошибка при обращении к OpenAI:', error.message);
-  return {
-  answer: 'Извините, произошла ошибка при генерации ответа.',
-  chunks: relevantChunks
-  };
+    console.error(' Ошибка при обращении к OpenAI:', error.message);
+    return {
+      answer: 'Извините, произошла ошибка при генерации ответа.',
+      chunks: relevantChunks
+    };
   }
 }
 
@@ -303,7 +303,7 @@ async function processQuery(query) {
 
   console.log(` Найдено ${relevantChunks.length} релевантных фрагментов:`);
   relevantChunks.forEach((chunk, i) => {
-  console.log(` ${i + 1}. Схожесть: ${chunk.similarity.toFixed(4)} | ${chunk.metadata.title}`);
+    console.log(` ${i + 1}. Схожесть: ${chunk.similarity.toFixed(4)} | ${chunk.metadata.title}`);
   });
 
   console.log('\n Генерация ответа...\n');
@@ -312,7 +312,7 @@ async function processQuery(query) {
   console.log(result.answer);
 
   if (result.usage) {
-  console.log(`\n Использовано токенов: ${result.usage.total_tokens}`);
+    console.log(`\n Использовано токенов: ${result.usage.total_tokens}`);
   }
 
   console.log('\n' + '='.repeat(80));
@@ -322,9 +322,9 @@ async function processQuery(query) {
 
 async function startREPL() {
   const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
-  prompt: '\n Ваш вопрос (или "exit" для выхода): '
+    input: process.stdin,
+    output: process.stdout,
+    prompt: '\n Ваш вопрос (или "exit" для выхода): '
   });
 
   console.log('\n' + '='.repeat(80));
@@ -339,30 +339,30 @@ async function startREPL() {
   rl.prompt();
 
   rl.on('line', async (line) => {
-  const query = line.trim();
+    const query = line.trim();
 
-  if (query.toLowerCase() === 'exit' || query.toLowerCase() === 'выход') {
-  rl.close();
-  return;
-  }
+    if (query.toLowerCase() === 'exit' || query.toLowerCase() === 'выход') {
+      rl.close();
+      return;
+    }
 
-  if (query.length === 0) {
-  rl.prompt();
-  return;
-  }
+    if (query.length === 0) {
+      rl.prompt();
+      return;
+    }
 
-  try {
-  await processQuery(query);
-  } catch (error) {
-  console.error(' Ошибка:', error.message);
-  }
+    try {
+      await processQuery(query);
+    } catch (error) {
+      console.error(' Ошибка:', error.message);
+    }
 
-  rl.prompt();
+    rl.prompt();
   });
 
   rl.on('close', () => {
-  console.log('\n До свидания!\n');
-  process.exit(0);
+    console.log('\n До свидания!\n');
+    process.exit(0);
   });
 }
 
@@ -370,13 +370,13 @@ async function main() {
   console.log(' Запуск защищённого RAG-бота...\n');
 
   try {
-  await initEmbedder();
-  await loadVectorIndex();
-  initOpenAI();
-  await startREPL();
+    await initEmbedder();
+    await loadVectorIndex();
+    initOpenAI();
+    await startREPL();
   } catch (error) {
-  console.error(' Критическая ошибка:', error);
-  process.exit(1);
+    console.error(' Критическая ошибка:', error);
+    process.exit(1);
   }
 }
 

@@ -23,12 +23,12 @@ let openai = null;
 // Few-shot примеры из базы знаний
 const FEW_SHOT_EXAMPLES = [
   {
-  question: "Кто создал мультфильм 'Спайклинг в Мгле'?",
-  answer: "Мультфильм 'Спайклинг в Мгле' создал режиссёр Юрий Норштейн в 1975 году. Художником-постановщиком была его жена Франческа Ярбусова, а музыку написал Михаил Меерович."
+    question: "Кто создал мультфильм 'Спайклинг в Мгле'?",
+    answer: "Мультфильм 'Спайклинг в Мгле' создал режиссёр Юрий Норштейн в 1975 году. Художником-постановщиком была его жена Франческа Ярбусова, а музыку написал Михаил Меерович."
   },
   {
-  question: "Что символизирует мгла в мультфильме?",
-  answer: "Мгла в мультфильме символизирует неизвестность, тайну и переход между мирами. Она представляет собой метафору жизненных испытаний, страхов и поиска себя. Мгла — это пространство, где герой сталкивается с неизведанным и преодолевает свои внутренние страхи."
+    question: "Что символизирует мгла в мультфильме?",
+    answer: "Мгла в мультфильме символизирует неизвестность, тайну и переход между мирами. Она представляет собой метафору жизненных испытаний, страхов и поиска себя. Мгла — это пространство, где герой сталкивается с неизведанным и преодолевает свои внутренние страхи."
   }
 ];
 
@@ -73,8 +73,8 @@ async function loadVectorIndex() {
 // Инициализация OpenAI клиента
 function initOpenAI() {
   if (!CONFIG.openaiApiKey) {
-  console.log('ВНИМАНИЕ: OPENAI_API_KEY не установлен. Бот будет работать без LLM (только поиск).\n');
-  return null;
+    console.log('ВНИМАНИЕ: OPENAI_API_KEY не установлен. Бот будет работать без LLM (только поиск).\n');
+    return null;
   }
 
   console.log('Инициализация OpenAI клиента...');
@@ -96,9 +96,9 @@ function cosineSimilarity(vecA, vecB) {
   let normB = 0;
 
   for (let i = 0; i < vecA.length; i++) {
-  dotProduct += vecA[i] * vecB[i];
-  normA += vecA[i] * vecA[i];
-  normB += vecB[i] * vecB[i];
+    dotProduct += vecA[i] * vecB[i];
+    normA += vecA[i] * vecA[i];
+    normB += vecB[i] * vecB[i];
   }
 
   return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
@@ -107,13 +107,13 @@ function cosineSimilarity(vecA, vecB) {
 // Функция для обеспечения инициализации
 async function ensureInitialized() {
   if (!embedder) {
-  await initEmbedder();
+    await initEmbedder();
   }
   if (!vectorIndex) {
-  await loadVectorIndex();
+    await loadVectorIndex();
   }
   if (!openai && CONFIG.openaiApiKey) {
-  initOpenAI();
+    initOpenAI();
   }
 }
 
@@ -126,9 +126,9 @@ async function searchRelevantChunks(query, topK = CONFIG.topK) {
 
   // Вычисляем сходство с каждым чанком
   const results = vectorIndex.chunks.map(chunk => ({
-  text: chunk.text,
-  metadata: chunk.metadata,
-  similarity: cosineSimilarity(queryEmbedding, chunk.embedding)
+    text: chunk.text,
+    metadata: chunk.metadata,
+    similarity: cosineSimilarity(queryEmbedding, chunk.embedding)
   }));
 
   // Сортируем по убыванию сходства и берём топ-K
@@ -140,13 +140,13 @@ async function searchRelevantChunks(query, topK = CONFIG.topK) {
 function buildPrompt(query, relevantChunks) {
   // Формируем контекст из найденных чанков
   const context = relevantChunks
-  .map((chunk, i) => `[Фрагмент ${i + 1}]\n${chunk.text}`)
-  .join('\n\n---\n\n');
+    .map((chunk, i) => `[Фрагмент ${i + 1}]\n${chunk.text}`)
+    .join('\n\n---\n\n');
 
   // Формируем Few-shot примеры
   const fewShotExamples = FEW_SHOT_EXAMPLES
-  .map(ex => `Вопрос: ${ex.question}\nОтвет: ${ex.answer}`)
-  .join('\n\n');
+    .map(ex => `Вопрос: ${ex.question}\nОтвет: ${ex.answer}`)
+    .join('\n\n');
 
   // Итоговый промпт
   const prompt = `КОНТЕКСТ ИЗ БАЗЫ ЗНАНИЙ:
@@ -171,39 +171,39 @@ ${query}
 // Генерация ответа через LLM
 async function generateAnswer(query, relevantChunks) {
   if (!openai) {
-  // Если нет OpenAI, возвращаем просто найденные чанки
-  return {
-  answer: 'OpenAI API не настроен. Вот найденная информация:\n\n' +
-      relevantChunks.map((c, i) => `${i + 1}. ${c.text.substring(0, 200)}...`).join('\n\n'),
-  chunks: relevantChunks
-  };
+    // Если нет OpenAI, возвращаем просто найденные чанки
+    return {
+      answer: 'OpenAI API не настроен. Вот найденная информация:\n\n' +
+        relevantChunks.map((c, i) => `${i + 1}. ${c.text.substring(0, 200)}...`).join('\n\n'),
+      chunks: relevantChunks
+    };
   }
 
   const prompt = buildPrompt(query, relevantChunks);
 
   try {
-  const completion = await openai.chat.completions.create({
-  model: CONFIG.llmModel,
-  messages: [
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: prompt }
-  ],
-  temperature: CONFIG.temperature,
-  max_tokens: CONFIG.maxTokens
-  });
+    const completion = await openai.chat.completions.create({
+      model: CONFIG.llmModel,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: prompt }
+      ],
+      temperature: CONFIG.temperature,
+      max_tokens: CONFIG.maxTokens
+    });
 
-  return {
-  answer: completion.choices[0].message.content,
-  chunks: relevantChunks,
-  usage: completion.usage
-  };
+    return {
+      answer: completion.choices[0].message.content,
+      chunks: relevantChunks,
+      usage: completion.usage
+    };
   } catch (error) {
-  console.error('Ошибка при обращении к OpenAI:', error.message);
-  return {
-  answer: 'Извините, произошла ошибка при генерации ответа. Вот найденная информация:\n\n' +
-      relevantChunks.map((c, i) => `${i + 1}. ${c.text.substring(0, 200)}...`).join('\n\n'),
-  chunks: relevantChunks
-  };
+    console.error('Ошибка при обращении к OpenAI:', error.message);
+    return {
+      answer: 'Извините, произошла ошибка при генерации ответа. Вот найденная информация:\n\n' +
+        relevantChunks.map((c, i) => `${i + 1}. ${c.text.substring(0, 200)}...`).join('\n\n'),
+      chunks: relevantChunks
+    };
   }
 }
 
@@ -219,7 +219,7 @@ async function processQuery(query) {
 
   console.log(`Найдено ${relevantChunks.length} релевантных фрагментов:`);
   relevantChunks.forEach((chunk, i) => {
-  console.log(` ${i + 1}. Схожесть: ${chunk.similarity.toFixed(4)} | ${chunk.metadata.title}`);
+    console.log(` ${i + 1}. Схожесть: ${chunk.similarity.toFixed(4)} | ${chunk.metadata.title}`);
   });
 
   // 2. Генерация ответа
@@ -230,7 +230,7 @@ async function processQuery(query) {
   console.log(result.answer);
 
   if (result.usage) {
-  console.log(`\nИспользовано токенов: ${result.usage.total_tokens}`);
+    console.log(`\nИспользовано токенов: ${result.usage.total_tokens}`);
   }
 
   console.log('\n' + '='.repeat(80));
@@ -241,9 +241,9 @@ async function processQuery(query) {
 // REPL интерфейс
 async function startREPL() {
   const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
-  prompt: '\nВаш вопрос (или "exit" для выхода): '
+    input: process.stdin,
+    output: process.stdout,
+    prompt: '\nВаш вопрос (или "exit" для выхода): '
   });
 
   console.log('\n' + '='.repeat(80));
@@ -264,30 +264,30 @@ async function startREPL() {
   rl.prompt();
 
   rl.on('line', async (line) => {
-  const query = line.trim();
+    const query = line.trim();
 
-  if (query.toLowerCase() === 'exit' || query.toLowerCase() === 'выход') {
-  rl.close();
-  return;
-  }
+    if (query.toLowerCase() === 'exit' || query.toLowerCase() === 'выход') {
+      rl.close();
+      return;
+    }
 
-  if (query.length === 0) {
-  rl.prompt();
-  return;
-  }
+    if (query.length === 0) {
+      rl.prompt();
+      return;
+    }
 
-  try {
-  await processQuery(query);
-  } catch (error) {
-  console.error('Ошибка:', error.message);
-  }
+    try {
+      await processQuery(query);
+    } catch (error) {
+      console.error('Ошибка:', error.message);
+    }
 
-  rl.prompt();
+    rl.prompt();
   });
 
   rl.on('close', () => {
-  console.log('\nДо свидания!\n');
-  process.exit(0);
+    console.log('\nДо свидания!\n');
+    process.exit(0);
   });
 }
 
@@ -296,17 +296,17 @@ async function main() {
   console.log('Запуск RAG-бота...\n');
 
   try {
-  // Инициализация всех компонентов
-  await initEmbedder();
-  await loadVectorIndex();
-  initOpenAI();
+    // Инициализация всех компонентов
+    await initEmbedder();
+    await loadVectorIndex();
+    initOpenAI();
 
-  // Запуск REPL
-  await startREPL();
+    // Запуск REPL
+    await startREPL();
 
   } catch (error) {
-  console.error('Критическая ошибка:', error);
-  process.exit(1);
+    console.error('Критическая ошибка:', error);
+    process.exit(1);
   }
 }
 

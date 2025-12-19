@@ -1,38 +1,38 @@
-import { processQuery} from './rag_bot.js';
+import { processQuery } from './rag_bot.js';
 
 // Тестовые запросы
 const TEST_QUERIES = {
   successful: [
-  {
-  query: "Кто создал мультфильм 'Спайклинг в Мгле'?",
-  description: "Вопрос о создателях мультфильма"
-  },
-  {
-  query: "Расскажи о персонаже Спайклинг",
-  description: "Вопрос о главном персонаже"
-  },
-  {
-  query: "Какие философские темы раскрываются в мультфильме?",
-  description: "Вопрос о философии"
-  },
-  {
-  query: "Что символизирует мгла?",
-  description: "Вопрос о символизме"
-  },
-  {
-  query: "Какая техника анимации использовалась?",
-  description: "Вопрос о технике создания"
-  }
+    {
+      query: "Кто создал мультфильм 'Спайклинг в Мгле'?",
+      description: "Вопрос о создателях мультфильма"
+    },
+    {
+      query: "Расскажи о персонаже Спайклинг",
+      description: "Вопрос о главном персонаже"
+    },
+    {
+      query: "Какие философские темы раскрываются в мультфильме?",
+      description: "Вопрос о философии"
+    },
+    {
+      query: "Что символизирует мгла?",
+      description: "Вопрос о символизме"
+    },
+    {
+      query: "Какая техника анимации использовалась?",
+      description: "Вопрос о технике создания"
+    }
   ],
   unknown: [
-  {
-  query: "Сколько стоил бюджет мультфильма?",
-  description: "Информация отсутствует в базе знаний"
-  },
-  {
-  query: "Какая погода была в день премьеры?",
-  description: "Нерелевантный вопрос"
-  }
+    {
+      query: "Сколько стоил бюджет мультфильма?",
+      description: "Информация отсутствует в базе знаний"
+    },
+    {
+      query: "Какая погода была в день премьеры?",
+      description: "Нерелевантный вопрос"
+    }
   ]
 };
 
@@ -50,15 +50,15 @@ async function runTests() {
   console.log('='.repeat(80));
 
   for (let i = 0; i < TEST_QUERIES.successful.length; i++) {
-  const test = TEST_QUERIES.successful[i];
-  console.log(`\n[Тест ${i + 1}/${TEST_QUERIES.successful.length}] ${test.description}`);
+    const test = TEST_QUERIES.successful[i];
+    console.log(`\n[Тест ${i + 1}/${TEST_QUERIES.successful.length}] ${test.description}`);
 
-  try {
-  await processQuery(test.query);
-  await new Promise(resolve => setTimeout(resolve, 2000)); // Пауза между запросами
-  } catch (error) {
-  console.error(` Ошибка в тесте: ${error.message}`);
-  }
+    try {
+      await processQuery(test.query);
+      await new Promise(resolve => setTimeout(resolve, 2000)); // Пауза между запросами
+    } catch (error) {
+      console.error(` Ошибка в тесте: ${error.message}`);
+    }
   }
 
   // Тестируем запросы с неизвестными ответами
@@ -67,15 +67,15 @@ async function runTests() {
   console.log('='.repeat(80));
 
   for (let i = 0; i < TEST_QUERIES.unknown.length; i++) {
-  const test = TEST_QUERIES.unknown[i];
-  console.log(`\n[Тест ${i + 1}/${TEST_QUERIES.unknown.length}] ${test.description}`);
+    const test = TEST_QUERIES.unknown[i];
+    console.log(`\n[Тест ${i + 1}/${TEST_QUERIES.unknown.length}] ${test.description}`);
 
-  try {
-  await processQuery(test.query);
-  await new Promise(resolve => setTimeout(resolve, 2000)); // Пауза между запросами
-  } catch (error) {
-  console.error(` Ошибка в тесте: ${error.message}`);
-  }
+    try {
+      await processQuery(test.query);
+      await new Promise(resolve => setTimeout(resolve, 2000)); // Пауза между запросами
+    } catch (error) {
+      console.error(` Ошибка в тесте: ${error.message}`);
+    }
   }
 
   // Итоги
@@ -89,12 +89,12 @@ async function runTests() {
 // Главная функция
 async function main() {
   try {
-  console.log(' Инициализация...\n');
-  console.log(' Готово к тестированию\n');
-  await runTests();
+    console.log(' Инициализация...\n');
+    console.log(' Готово к тестированию\n');
+    await runTests();
   } catch (error) {
-  console.error(' Критическая ошибка:', error);
-  process.exit(1);
+    console.error(' Критическая ошибка:', error);
+    process.exit(1);
   }
 }
 

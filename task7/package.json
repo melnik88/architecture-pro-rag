@@ -1,0 +1,23 @@
+{
+  "name": "task7-rag-coverage-analysis",
+  "version": "1.0.0",
+  "description": "Аналитика покрытия и качества базы знаний RAG-системы",
+  "main": "test_rag_coverage.js",
+  "scripts": {
+  "build-index": "node build_modified_index.js",
+  "test": "node test_rag_coverage.js",
+  "analyze": "node analyze_logs.js",
+  "all": "npm run build-index && npm run test && npm run analyze"
+  },
+  "keywords": [
+  "rag",
+  "testing",
+  "coverage",
+  "quality-assurance"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+  "natural": "^6.0.0"
+  }
+}
